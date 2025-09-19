@@ -27,9 +27,6 @@
         .animate-slideIn {
             animation: slideIn 0.5s ease-out forwards;
         }
-        .animate-glow {
-            animation: glow 2s infinite;
-        }
         .button-scale {
             transition: transform 0.2s ease;
         }
@@ -76,6 +73,16 @@
             transform: translateY(-5px);
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
         }
+        #logoutBtn, #productBtn {
+            background: #ffffff; /* Simple white background */
+            color: #000000; /* Black text */
+            font-weight: 600;
+            border-radius: 0.5rem; /* Matches rounded-lg */
+            padding: 0.75rem 1.5rem; /* Matches px-6 py-3 */
+        }
+        #logoutBtn:hover, #productBtn:hover {
+            background: #ffffff; /* Maintain white background on hover */
+        }
     </style>
 </head>
 <body class="bg-gradient-to-r from-zinc-900 to-slate-900 min-h-screen flex flex-col items-center justify-center p-4">
@@ -88,8 +95,8 @@
         </div>
         <div id="spinner" class="loading-spinner"></div>
         <div class="button-container flex justify-center gap-4">
-            <button id="logoutBtn" class="px-6 py-3 bg-white text-black font-semibold rounded-lg button-scale hover:bg-gray-100 animate-glow">Logout</button>
-            <button id="productBtn" class="px-6 py-3 bg-white text-black font-semibold rounded-lg button-scale hover:bg-gray-100 animate-glow">Go-To-Products</button>
+            <button id="logoutBtn" class="px-6 py-3 font-semibold rounded-lg button-scale">Logout</button>
+            <button id="productBtn" class="px-6 py-3 font-semibold rounded-lg button-scale">Go-To-Products</button>
         </div>
     </div>
 
@@ -114,7 +121,7 @@
 
             if (!token || !email) {
                 showToast("You are not logged in. Redirecting to login page.", "toast-error");
-                setTimeout(() => window.location.href = 'loginpage.html', 1000);
+                setTimeout(() => window.location.href = 'loginPage', 1000);
                 return;
             }
 
@@ -138,14 +145,14 @@
                     $spinner.hide();
                     showToast("Session expired or unauthorized. Please login again.", "toast-error");
                     sessionStorage.clear();
-                    setTimeout(() => window.location.href = 'loginpage.html', 1000);
+                    setTimeout(() => window.location.href = 'loginPage', 1000);
                 }
             });
 
             $("#logoutBtn").click(function () {
                 sessionStorage.clear();
                 showToast("Logged out successfully!", "toast-success");
-                setTimeout(() => window.location.href = 'loginpage.html', 1000);
+                setTimeout(() => window.location.href = 'loginPage', 1000);
             });
 
             $("#productBtn").click(function () {

@@ -20,15 +20,15 @@
         .animate-slideIn {
             animation: slideIn 0.6s ease-out forwards;
         }
-        .animate-glow {
-            animation: glow 2s infinite;
-        }
         .input-focus {
             transition: all 0.3s ease;
+            border: 1px solid #ffffff; /* Simple white border */
+            background: transparent; /* No background color */
         }
         .input-focus:focus {
-            border-color: #d1d5db;
-            box-shadow: 0 0 0 3px rgba(209, 213, 219, 0.3);
+            border: 1px solid #ffffff; /* Maintain white border on focus */
+            box-shadow: none; /* Remove shadow on focus */
+            outline: none;
         }
         .loading-spinner {
             display: none;
@@ -58,18 +58,32 @@
         .password-toggle:hover {
             color: #d1d5db;
         }
+        #loginBtn {
+            background: #ffffff; /* Simple white background */
+            color: #000000; /* Black text */
+            font-weight: 600;
+            border-radius: 0.5rem; /* Matches rounded-lg */
+            padding: 0.75rem; /* Matches p-3 */
+            width: 100%;
+        }
+        #loginBtn:hover {
+            background: #ffffff; /* Maintain white background on hover */
+        }
+        #loginBtn:disabled {
+            opacity: 0.5;
+        }
     </style>
 </head>
 <body class="bg-gradient-to-r from-zinc-900 to-slate-900 min-h-screen flex items-center justify-center p-4">
     <div class="login-box bg-zinc-800 p-8 rounded-2xl shadow-2xl w-full max-w-md animate-slideIn">
         <h2 class="text-3xl font-bold text-center text-white mb-6">Welcome Back</h2>
         <div class="space-y-4">
-            <input type="email" id="userEmail" placeholder="Email" class="w-full p-3 bg-gray-700 text-white border border-gray-600 rounded-lg input-focus focus:outline-none placeholder-gray-400" required />
+            <input type="email" id="userEmail" placeholder="Email" class="w-full p-3 text-white rounded-lg input-focus placeholder-gray-400" required />
             <div class="password-container">
-                <input type="password" id="userPassword" placeholder="Password" class="w-full p-3 bg-gray-700 text-white border border-gray-600 rounded-lg input-focus focus:outline-none placeholder-gray-400" required />
+                <input type="password" id="userPassword" placeholder="Password" class="w-full p-3 text-white rounded-lg input-focus placeholder-gray-400" required />
                 <i class="fas fa-eye password-toggle" id="togglePassword"></i>
             </div>
-            <button id="loginBtn" class="w-full p-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-100 transition-colors animate-glow">Login</button>
+            <button id="loginBtn" class="w-full p-3 font-semibold rounded-lg">Login</button>
             <div id="spinner" class="loading-spinner"></div>
         </div>
         <div class="text-center mt-4 text-sm text-gray-400">

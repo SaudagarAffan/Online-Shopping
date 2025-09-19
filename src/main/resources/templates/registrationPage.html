@@ -20,15 +20,15 @@
         .animate-slideIn {
             animation: slideIn 0.6s ease-out forwards;
         }
-        .animate-glow {
-            animation: glow 2s infinite;
-        }
         .input-focus {
             transition: all 0.3s ease;
+            border: 1px solid #ffffff; /* Simple white border */
+            background: transparent; /* No background color */
         }
         .input-focus:focus {
-            border-color: #d1d5db;
-            box-shadow: 0 0 0 3px rgba(209, 213, 219, 0.3);
+            border: 1px solid #ffffff; /* Maintain white border on focus */
+            box-shadow: none; /* Remove shadow on focus */
+            outline: none;
         }
         .loading-spinner {
             display: none;
@@ -58,21 +58,39 @@
         .password-toggle:hover {
             color: #d1d5db;
         }
+        #registerBtn {
+            background: #ffffff; /* Simple white background */
+            color: #000000; /* Black text */
+            font-weight: 600;
+            border-radius: 0.5rem; /* Matches rounded-lg */
+            padding: 0.75rem; /* Matches p-3 */
+            width: 100%;
+        }
+        #registerBtn:hover {
+            background: #ffffff; /* Maintain white background on hover */
+        }
+        #registerBtn:disabled {
+            opacity: 0.5;
+        }
     </style>
 </head>
 <body class="bg-gradient-to-r from-zinc-900 to-slate-900 min-h-screen flex items-center justify-center p-4">
     <div class="register-box bg-zinc-800 p-8 rounded-2xl shadow-2xl w-full max-w-md animate-slideIn">
         <h2 class="text-3xl font-bold text-center text-white mb-6">Create Account</h2>
         <div class="space-y-4">
-            <input type="text" id="name" placeholder="Full Name" class="w-full p-3 bg-gray-700 text-white border border-gray-600 rounded-lg input-focus focus:outline-none placeholder-gray-400" required />
-            <input type="email" id="email" placeholder="Email ID" class="w-full p-3 bg-gray-700 text-white border border-gray-600 rounded-lg input-focus focus:outline-none placeholder-gray-400" required />
+            <input type="text" id="name" placeholder="Full Name" class="w-full p-3 text-white rounded-lg input-focus placeholder-gray-400" required />
+            <input type="email" id="email" placeholder="Email ID" class="w-full p-3 text-white rounded-lg input-focus placeholder-gray-400" required />
             <div class="password-container">
-                <input type="password" id="password" placeholder="Password" class="w-full p-3 bg-gray-700 text-white border border-gray-600 rounded-lg input-focus focus:outline-none placeholder-gray-400" required />
+                <input type="password" id="password" placeholder="Password" class="w-full p-3 text-white rounded-lg input-focus placeholder-gray-400" required />
                 <i class="fas fa-eye password-toggle" id="togglePassword"></i>
             </div>
-            <input type="text" id="address" placeholder="Address" class="w-full p-3 bg-gray-700 text-white border border-gray-600 rounded-lg input-focus focus:outline-none placeholder-gray-400" required />
-            <input type="text" inputmode="numeric" pattern="[0-9]*" id="mobil_no" placeholder="Mobile Number" class="w-full p-3 bg-gray-700 text-white border border-gray-600 rounded-lg input-focus focus:outline-none placeholder-gray-400" required />
-            <button id="registerBtn" class="w-full p-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-100 transition-colors animate-glow">Register</button>
+            <div class="password-container">
+                <input type="password" id="confirmPassword" placeholder="Confirm Password" class="w-full p-3 text-white rounded-lg input-focus placeholder-gray-400" required />
+                <i class="fas fa-eye password-toggle" id="toggleConfirmPassword"></i>
+            </div>
+            <input type="text" id="address" placeholder="Address" class="w-full p-3 text-white rounded-lg input-focus placeholder-gray-400" required />
+            <input type="text" inputmode="numeric" pattern="[0-9]*" id="mobil_no" placeholder="Mobile Number" class="w-full p-3 text-white rounded-lg input-focus placeholder-gray-400" required />
+            <button id="registerBtn" class="w-full p-3 font-semibold rounded-lg">Register</button>
             <div id="spinner" class="loading-spinner"></div>
         </div>
         <div class="text-center mt-4 text-sm text-gray-400">
@@ -84,7 +102,7 @@
 
     <script>
         $(document).ready(function () {
-            // Password toggle functionality
+            // Password toggle functionality for password field
             $("#togglePassword").click(function () {
                 const passwordField = $("#password");
                 const type = passwordField.attr("type") === "password" ? "text" : "password";
@@ -92,10 +110,19 @@
                 $(this).toggleClass("fa-eye fa-eye-slash");
             });
 
+            // Password toggle functionality for confirm password field
+            $("#toggleConfirmPassword").click(function () {
+                const confirmPasswordField = $("#confirmPassword");
+                const type = confirmPasswordField.attr("type") === "password" ? "text" : "password";
+                confirmPasswordField.attr("type", type);
+                $(this).toggleClass("fa-eye fa-eye-slash");
+            });
+
             $("#registerBtn").click(function () {
                 const name = $("#name").val().trim();
                 const email = $("#email").val().trim();
                 const password = $("#password").val().trim();
+                const confirmPassword = $("#confirmPassword").val().trim();
                 const address = $("#address").val().trim();
                 const mobil_no = $("#mobil_no").val().trim();
                 const $registerBtn = $("#registerBtn");
@@ -103,8 +130,14 @@
                 const $registerMsg = $("#registerMsg");
 
                 // Enhanced validation
-                if (!name || !email || !password || !address || !mobil_no) {
+                if (!name || !email || !password || !confirmPassword || !address || !mobil_no) {
                     $registerMsg.removeClass("text-green-400").addClass("text-red-400").text("Please fill in all fields.");
+                    return;
+                }
+
+                // Password match validation
+                if (password !== confirmPassword) {
+                    $registerMsg.removeClass("text-green-400").addClass("text-red-400").text("Passwords do not match.");
                     return;
                 }
 
@@ -164,7 +197,7 @@
             });
 
             // Allow form submission with Enter key
-            $("#name, #email, #password, #address, #mobil_no").on("keypress", function (e) {
+            $("#name, #email, #password, #confirmPassword, #address, #mobil_no").on("keypress", function (e) {
                 if (e.which === 13) { // Enter key
                     $("#registerBtn").click();
                 }

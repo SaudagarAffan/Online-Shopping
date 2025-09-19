@@ -5,6 +5,7 @@
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<title>Product Management Admin</title>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 	<style>
 		body {
 			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -27,6 +28,7 @@
 			width: 100%;
 			box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
 			border: 1px solid #ddd;
+			position: relative; /* For absolute positioning of logout icon */
 		}
 
 		h1,
@@ -80,6 +82,21 @@
 		button:hover {
 			background: #5848c2;
 			transform: translateY(-2px);
+		}
+
+		.logout-icon {
+			position: absolute;
+			top: 20px;
+			right: 20px; /* Changed to top-right corner */
+			font-size: 24px;
+			color: #6c63ff;
+			cursor: pointer;
+			transition: color 0.3s ease, transform 0.2s ease;
+		}
+
+		.logout-icon:hover {
+			color: #5848c2;
+			transform: scale(1.1);
 		}
 
 		table {
@@ -167,6 +184,7 @@
 
 <body>
 	<div class="container">
+		<i class="fas fa-sign-out-alt logout-icon" onclick="logout()" aria-label="Logout"></i>
 		<div class="shop-header">
 			<h1>RoyalCart</h1>
 			<p>Mobile: 8623917696 | Email: affanksaudagar@gmail.com | Address: Kondhwa Khurd(411048), Pune</p>
@@ -331,6 +349,13 @@
 		function placeOrder(productId) {
 			sessionStorage.setItem('selectedProductId', productId);
 			window.location.href = 'orderPage';
+		}
+
+		function logout() {
+			sessionStorage.removeItem('token');
+			sessionStorage.removeItem('email');
+			sessionStorage.removeItem('selectedProductId');
+			window.location.href = 'loginPage';
 		}
 
 		getAllProducts();
