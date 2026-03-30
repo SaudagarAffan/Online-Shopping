@@ -24,12 +24,8 @@ public class LoginServiceIMPL
 
 		LoginUser storedUser = loginUserRepo.getByUserEmail(loginUser.getUserEmail());
 
-		if (storedUser != null && (loginUser.getUserPassword().equals(storedUser.getUserPassword()) )) 
-		{
-			return true;
-		}
-		return false;
-	}
+        return storedUser != null && (loginUser.getUserPassword().equals(storedUser.getUserPassword()));
+    }
 	public LoginUser getUserByEmail(String email) 
 	{
 		return loginUserRepo.getByUserEmail(email);

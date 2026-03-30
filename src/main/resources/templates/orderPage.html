@@ -105,67 +105,67 @@
 </head>
 
 <body>
-	<div class="container">
-		<h1>Place Order</h1>
-		<div id="productSection">
-			<label>Product Name</label>
-			<input type="text" id="productName" readonly />
+<div class="container">
+	<h1>Place Order</h1>
+	<div id="productSection">
+		<label>Product Name</label>
+		<input type="text" id="productName" readonly />
 
-			<label>Price</label>
-			<input type="text" id="productPrice" readonly />
+		<label>Price</label>
+		<input type="text" id="productPrice" readonly />
 
-			<label>Available Stock</label>
-			<input type="text" id="productStock" readonly />
+		<label>Available Stock</label>
+		<input type="text" id="productStock" readonly />
 
-			<label>Quantity</label>
-			<input type="number" id="orderQuantity" placeholder="Enter quantity to buy" />
+		<label>Quantity</label>
+		<input type="number" id="orderQuantity" placeholder="Enter quantity to buy" />
 
-			<label>Address</label>
-			<input type="text" id="orderAddress" placeholder="Enter delivery address" />
+		<label>Address</label>
+		<input type="text" id="orderAddress" placeholder="Enter delivery address" />
 
-			<label>City</label>
-			<input type="text" id="orderCity" placeholder="Enter city" />
+		<label>City</label>
+		<input type="text" id="orderCity" placeholder="Enter city" />
 
-			<label>Pincode</label>
-			<input type="text" id="orderPincode" placeholder="Enter pincode" />
+		<label>Pincode</label>
+		<input type="text" id="orderPincode" placeholder="Enter pincode" />
 
-			<label>Mobile Number</label>
-			<input type="text" id="orderMobile" placeholder="Enter mobile number" />
-		</div>
-
-		<button onclick="placeOrder()">Confirm Order</button>
-		<button onclick="getAllOrders()">Get All Orders</button>
-
-		<div id="orderSection"></div>
+		<label>Mobile Number</label>
+		<input type="text" id="orderMobile" placeholder="Enter mobile number" />
 	</div>
 
-	<script>
-		const baseUrl = 'http://localhost:8080/orders';
-		const token = sessionStorage.getItem("token");
-		const email = sessionStorage.getItem("email");
-		const productId = sessionStorage.getItem("selectedProductId");
+	<button onclick="placeOrder()">Confirm Order</button>
+	<button onclick="getAllOrders()">Get All Orders</button>
 
-		if (!token || !email) {
-			alert("You are not logged in. Redirecting to login.");
-			window.location.href = "index.html";
+	<div id="orderSection"></div>
+</div>
+
+<script>
+	const baseUrl = 'http://localhost:8080/orders';
+	const token = sessionStorage.getItem("token");
+	const email = sessionStorage.getItem("email");
+	const productId = sessionStorage.getItem("selectedProductId");
+
+	if (!token || !email) {
+		alert("You are not logged in. Redirecting to login.");
+		window.location.href = "index.html";
+	}
+
+	if (!productId) {
+		alert("No product selected. Redirecting to product page.");
+		window.location.href = "productPage.html";
+	}
+
+	let product = null;
+
+	// Fetch selected product details
+	fetch(`http://localhost:8080/products/${productId}`, {
+		method: 'GET',
+		headers: {
+			'Authorization': token,
+			'emailId': email,
+			'Content-Type': 'application/json'
 		}
-
-		if (!productId) {
-			alert("No product selected. Redirecting to product page.");
-			window.location.href = "productPage.html";
-		}
-
-		let product = null;
-
-		// Fetch selected product details
-		fetch(`http://localhost:8080/products/${productId}`, {
-			method: 'GET',
-			headers: {
-				'Authorization': token,
-				'emailId': email,
-				'Content-Type': 'application/json'
-			}
-		})
+	})
 			.then(res => {
 				if (!res.ok) throw new Error("Failed to fetch product. Error: " + res.status);
 				return res.json();
@@ -181,47 +181,47 @@
 				window.location.href = "productPage.html";
 			});
 
-		// Place Order
-		function placeOrder() {
-			const quantity = parseInt(document.getElementById("orderQuantity").value);
-			const address = document.getElementById("orderAddress").value.trim();
-			const city = document.getElementById("orderCity").value.trim();
-			const pincode = document.getElementById("orderPincode").value.trim();
-			const mobile = document.getElementById("orderMobile").value.trim();
+	// Place Order
+	function placeOrder() {
+		const quantity = parseInt(document.getElementById("orderQuantity").value);
+		const address = document.getElementById("orderAddress").value.trim();
+		const city = document.getElementById("orderCity").value.trim();
+		const pincode = document.getElementById("orderPincode").value.trim();
+		const mobile = document.getElementById("orderMobile").value.trim();
 
-			if (!quantity || quantity <= 0) {
-				alert("Please enter a valid quantity.");
-				return;
-			}
-			if (quantity > product.productStock) {
-				alert("Quantity exceeds available stock.");
-				return;
-			}
-			if (!address || !city || !pincode || !mobile) {
-				alert("Please fill in all delivery fields.");
-				return;
-			}
+		if (!quantity || quantity <= 0) {
+			alert("Please enter a valid quantity.");
+			return;
+		}
+		if (quantity > product.productStock) {
+			alert("Quantity exceeds available stock.");
+			return;
+		}
+		if (!address || !city || !pincode || !mobile) {
+			alert("Please fill in all delivery fields.");
+			return;
+		}
 
-			const orderData = {
-				productID: product.productID,
-				productName: product.productName,
-				amount: product.productPrice,
-				quantity: quantity,
-				address: address,
-				city: city,
-				pincode: pincode,
-				mobile: mobile
-			};
+		const orderData = {
+			productID: product.productID,
+			productName: product.productName,
+			amount: product.productPrice,
+			quantity: quantity,
+			address: address,
+			city: city,
+			pincode: pincode,
+			mobile: mobile
+		};
 
-			fetch(`${baseUrl}/place`, {
-				method: "POST",
-				headers: {
-					"Authorization": token,
-					"emailId": email,
-					"Content-Type": "application/json"
-				},
-				body: JSON.stringify(orderData)
-			})
+		fetch(`${baseUrl}/place`, {
+			method: "POST",
+			headers: {
+				"Authorization": token,
+				"emailId": email,
+				"Content-Type": "application/json"
+			},
+			body: JSON.stringify(orderData)
+		})
 				.then(res => {
 					if (res.ok) {
 						alert("Order placed successfully!");
@@ -236,25 +236,25 @@
 					}
 				})
 				.catch(err => alert(err.message));
+	}
+
+	// Handle Enter key on quantity input
+	document.getElementById("orderQuantity").addEventListener("keydown", function (event) {
+		if (event.key === "Enter") {
+			placeOrder();
 		}
+	});
 
-		// Handle Enter key on quantity input
-		document.getElementById("orderQuantity").addEventListener("keydown", function (event) {
-			if (event.key === "Enter") {
-				placeOrder();
+	// Get All Orders
+	function getAllOrders() {
+		fetch(`${baseUrl}/all`, {
+			method: "GET",
+			headers: {
+				"Authorization": token,
+				"emailId": email,
+				"Content-Type": "application/json"
 			}
-		});
-
-		// Get All Orders
-		function getAllOrders() {
-			fetch(`${baseUrl}/all`, {
-				method: "GET",
-				headers: {
-					"Authorization": token,
-					"emailId": email,
-					"Content-Type": "application/json"
-				}
-			})
+		})
 				.then(res => {
 					if (!res.ok) throw new Error("Failed to fetch orders. Error: " + res.status);
 					return res.json();
@@ -266,38 +266,39 @@
 					}
 
 					let html = `
-						<h3>Your Orders:</h3>
-						<table>
-							<thead>
-								<tr>
-									<th>Order ID</th>
-									<th>Product Name</th>
-									<th>Amount</th>
-									<th>Quantity</th>
-									<th>Date</th>
-								</tr>
-							</thead>
-							<tbody>
-					`;
+<h3>Your Orders:</h3>
+<table>
+<thead>
+<tr>
+<th>Order ID</th>
+<th>Product Name</th>
+<th>Amount</th>
+<th>Quantity</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+`;
 
 					orders.forEach(order => {
 						html += `
-							<tr>
-								<td>${order.orderId}</td>
-								<td>${order.productName}</td>
-								<td>₹${order.productAmount}</td>
-								<td>${order.productQuantity}</td>
-								<td>${order.localDateTime}</td>
-							</tr>
-						`;
+<tr>
+<td>${order.orderId}</td>
+<td>${order.productName}</td>
+<td>₹${order.productAmount}</td>
+<td>${order.productQuantity}</td>
+<td>${order.localDateTime}</td>
+</tr>
+`;
 					});
 
 					html += `</tbody></table>`;
 					document.getElementById('orderSection').innerHTML = html;
 				})
 				.catch(err => alert(err.message));
-		}
-	</script>
+	}
+</script>
 </body>
 
 </html>
+

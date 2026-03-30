@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class TokenService 
 {
-	private Map<String, String> tokenStore = new HashMap<>();
+	private final Map<String, String> tokenStore = new HashMap<>();
 
 	public String generateToken(Integer userId)
 	{
